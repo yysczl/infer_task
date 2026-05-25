@@ -1,0 +1,16 @@
+FROM image-docker.zuoyebang.cc/asr/polyflow-infer-worker:test-v.2db4994fcf62438f195232d6eb68199214d7a6cb
+
+WORKDIR /home/homework
+ENV PYTHONPATH=/home/homework/infer_task:${PYTHONPATH}
+
+RUN rm -rf /home/homework/infer_task && mkdir -p /home/homework/infer_task
+COPY ./  /home/homework/infer_task/
+
+RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+
+# RUN conda install -y python=3.12.9
+
+ENV export HF_ENDPOINT=https://hf-mirror.com
+
+RUN pip install ray[default]==2.44.0 nvidia-ml-py dockerfile_parse

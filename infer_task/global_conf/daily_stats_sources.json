@@ -1,0 +1,34 @@
+{
+    "sources": [
+        {
+            "name": "zrole",
+            "table_name": "zrole_daily_stats",
+            "tasks":[
+                {
+                    "name": "zrole_domestic",
+                    "download_task_id": "f_f4f5d6d0f1fc11f0a1119ffff7890e22",
+                    "download_base_url": "uda-api-svc.bigdata-arch/v3/download_task_instance_result",
+                    "download_token": "P2iFoKp5AH3I0BRX2BS8pNYmiQurjLRFp9mpqOoquYy"
+                },
+                {
+                    "name": "zrole_overseas",
+                    "download_task_id": "f_6d8212b0fb2811f081b96dd03cf70c68",
+                    "download_base_url": "uda-api-md-svc.bigdata-archmd/v3/download_task_instance_result",
+                    "download_token": "P2iFoKp5AH3I0BRX2BS8pNYmiQurjLRFp9mpqOoquYy"
+                }
+            ]
+        },
+        {
+            "name": "zlm",
+            "table_name": "zlm_daily_stats",
+            "tasks":[
+                {
+                    "name": "zlm",
+                    "download_task_id": "f_8ca00900fb2711f0b8952bf1f6f37be8",
+                    "download_base_url": "uda-api-svc.bigdata-arch/v3/download_task_instance_result",
+                    "download_token": "P2iFoKp5AH3I0BRX2BS8pNYmiQurjLRFp9mpqOoquYy"
+                }
+            ]
+        }
+    ]
+}

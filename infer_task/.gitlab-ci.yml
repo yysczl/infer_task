@@ -1,0 +1,21 @@
+stages:
+  - build
+ 
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+ 
+before_script:
+  - before_ci_script
+ 
+docker-build:
+  stage: build
+  script:
+    - mv ${CI_DOCKERFILE} ./Dockerfile
+    - docker_build_script
+  after_script:
+    - after_ci_script
+  only:
+    variables:
+      - $CI_PIPELINE_SOURCE == "web"
+  tags:
+    - znzt-llm-group

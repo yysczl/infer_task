@@ -1,0 +1,68 @@
+FROM image-docker.zuoyebang.cc/asr/llm-infer-worker-cu121-py312-vllm-v0-6-5:product-v.23646f58ed16d9215e1aea05439c37838ce5c848
+
+RUN echo 'PS1="auto_infer_task (\u@\h) [\A] [\w]# "' >> /root/.bashrc
+
+WORKDIR /home/homework
+ENV HF_ENDPOINT=https://hf-mirror.com
+
+COPY ./ /home/homework/
+
+RUN conda install -y python=3.12.9
+
+RUN cd ${WORKDIR}/services/common_lib/FastChat/ && \
+    # enable PEP 660 support
+    pip3 install --no-cache-dir --upgrade pip   && \
+    pip3 install --no-cache-dir -e .[model_worker]
+
+ENV PYTHONPATH=${WORKDIR}:${WORKDIR}/services/common_lib/:${WORKDIR}/services/common_lib/FastChat/
+
+COPY services/nlp_infer_api/requirements.txt api_requirements.txt
+RUN pip install -r api_requirements.txt
+
+COPY requirements.txt requirements.txt
+RUN pip install -r requirements.txt
+COPY requirements-force.txt requirements-force.txt
+RUN pip install --force-reinstall --no-deps -r requirements-force.txt
+
+RUN pip install httpx==0.27.0
+RUN pip install tokenizers==0.21.0
+
+ENV MODEL_ID=auto_infer_model
+ENV MODEL_MAX_LEN=4096
+ENV PROMPT_VERSION=div_system-250325-style
+ENV LINE_BREAK_MODE=keep
+ENV PROMPT_STOP_STR=</s>
+ENV FREQUENCY_PENALTY=0.1
+ENV PRESENCE_PENALTY=0.1
+ENV PROMPT_FORMAT_VERSION=default
+ENV RAY_WORKER_NODE_RESOURCE_TYPE=base
+ENV RAY_WORKER_LLM_VERSION=vllm-065
+
+RUN pip install -r ./services/common_lib/zroleplay_prompt_build/requirements.txt
+
+RUN pip install ray[default]==2.44.0 pytest nvidia-ml-py dockerfile_parse
+
+RUN apt-get update && apt-get install -y openssh-client
+RUN apt update && apt install -y git unzip
+RUN apt install git-lfs && git lfs install
+
+RUN mkdir -p /root && \
+    cat > /root/.gitconfig <<EOF
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[core]
+	fileMode = false
+[user]
+	name = auto_infer_task
+	email = auto_infer_task@zuoyebang.com
+EOF
+
+# ossutil安装
+RUN curl https://gosspublic.alicdn.com/ossutil/install.sh | sudo bash
+COPY .ossutilconfig /root/.ossutilconfig
+
+COPY run.sh /run.sh
+ENTRYPOINT [ "bash", "/run.sh" ]

@@ -1,0 +1,17 @@
+{
+    "host": "127.0.0.1",
+    "backend": "vllm-worker",
+    "endpoint": "/worker_generate_stream",
+    "dataset-name": "unknown",
+    "dataset-path": "unknown",
+    "model": "unknown",
+    "tokenizer": "unknown",
+    "max-concurrency": 24,
+    "num-prompts": 100,
+    "random-input-len": 4000,
+    "random-output-len": 45,
+    "goodput": "ttft:2500 tpot:50",
+    "ignore-eos": true,
+    "save-result": true,
+    "result-dir": "/home/homework/result/benchmark"
+}

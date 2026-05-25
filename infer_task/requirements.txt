@@ -1,0 +1,7 @@
+# eval
+lm-eval[api]==0.4.11
+# db
+sqlalchemy
+pymysql
+# scheduler
+apscheduler[sqlalchemy]

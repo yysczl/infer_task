@@ -1,0 +1,23 @@
+FROM image-docker.zuoyebang.cc/asr/llm-quant-autofp8:product-v.1f2a36869d3f7724917161f77920391acec21e6d
+
+ARG PS1_VALUE='llm_quant_autofp8 (\\u@\\h) [\\A] [\\w]# '
+RUN if grep -q "^PS1=" /root/.bashrc; then \
+        sed -i "s/^PS1=.*/PS1=\"${PS1_VALUE}\"/" /root/.bashrc; \
+    else \
+        echo "PS1=\"${PS1_VALUE}\"" >> /root/.bashrc; \
+    fi
+
+# ENV
+ENV RAY_WORKER_NODE_RESOURCE_TYPE=quantization_autofp8
+ENV export HF_ENDPOINT=https://hf-mirror.com
+
+# auto infer task requirements
+WORKDIR /home/homework
+COPY ./ /home/homework/
+
+RUN pip3 config set global.index-url https://mirrors.cloud.tencent.com/pypi/simple  && \
+    pip3 config set install.trusted-host mirrors.cloud.tencent.com && \
+    pip3 install --no-cache-dir --upgrade pip
+    
+RUN conda install -y python=3.12.9
+RUN pip install ray[default]==2.44.0 nvidia-ml-py dockerfile_parse

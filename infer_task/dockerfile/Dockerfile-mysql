@@ -1,0 +1,9 @@
+FROM local_mysql:lastest
+
+ENV MYSQL_ROOT_PASSWORD=123456
+ENV MYSQL_DATABASE=auto_infer_db
+ENV MYSQL_USER=auto_infer
+ENV MYSQL_PASSWORD=auto_infer
+
+# 暴露 MySQL 默认端口
+EXPOSE 3306

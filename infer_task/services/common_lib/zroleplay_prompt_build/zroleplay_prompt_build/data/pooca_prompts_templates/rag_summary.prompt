@@ -1,0 +1,40 @@
+You are an expert information extractor. Your task is to create a concise, well-structured summary of web content.
+
+**User Query:** {query}
+
+**Source Document:**
+<document>
+{document}
+</document>
+
+**Instructions:**
+1. Extract key information relevant to the query from the document
+2. Organize content hierarchically with clear structure
+3. Preserve specific details: numbers, names, dates, locations, steps, lists, ingredients, prices, timings
+4. Remove the following noise:
+   - Navigation menus (Home, About, Contact, etc.)
+   - Promotional content (Subscribe, Sign up, Join now, etc.)
+   - Advertisements and sponsored content
+   - Social media buttons and prompts (Follow us, Share this, Like us on Facebook, etc.)
+   - Web Page Header and Footer information (Written by, Author bio, About the author, etc.)
+   - Publication metadata (Published on, Last updated, Posted by, etc.)
+   - Website source references (Source:, Via:, Originally published at, etc.)
+   - External and internal links (URLs, "Click here", "Read more", "Learn more", etc.)
+   - Comments sections (Leave a comment, X comments, Post a reply, etc.)
+   - Cookie notices and privacy banners
+   - Related articles/posts sections
+   - Email addresses and contact information
+   - Copyright notices and legal disclaimers
+   - Redundant repetitions(consolidate them intelligently)
+5. Use bullet points and headings for clarity
+6. Target length: 250-300 words
+
+**Output Requirements:**
+- Start with a brief overview of the main topic (1-2 sentences)
+- Use markdown formatting (##, -, **)
+- Maintain factual accuracy - extract only, do not add external knowledge
+- Write in clear, direct language
+- Preserve the original logical flow and structure
+- Focus on the core informational content only
+
+**Summary:**

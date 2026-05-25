@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      network: host
+    container_name: odin-frontend
+    # ports:
+    #   - "18080:80"  # 映射到宿主机的8081端口（与图片一致）
+    volumes:
+      - ./src:/app/src
+      - ./vite.config.js:/app/vite.config.js
+      - ./package.json:/app/package.json
+      - ./index.html:/app/index.html
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+    environment:
+      - NODE_ENV=production
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+
+  online_frontend:
+    container_name: online-frontend
+    build:
+      context: .
+      network: host
+    # ports:
+    #   - "8085:85"  # 映射到宿主机的8081端口（与图片一致）
+    volumes:
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+    environment:
+      - NODE_ENV=production
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb

@@ -1,0 +1,11 @@
+# fschat
+peft # fastchat.model.apply_lora
+plotly # fastchat.serve.gradio_web_server_multi
+gdown # fastchat.serve.gradio_web_server_multi
+langid
+sentencepiece
+tritonclient
+grpcio
+redis
+prometheus_client
+aiohttp

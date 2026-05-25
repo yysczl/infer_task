@@ -1,0 +1,9 @@
+logs/
+*.log
+*.pyc
+__pychche__/
+result/
+tmp*/
+services/nlp_infer_api/tmp_conf
+daily_stats/
+.ossutilconfig

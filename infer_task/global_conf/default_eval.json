@@ -1,0 +1,26 @@
+{
+    "model": "local-completions",
+    "tasks": "gsm8k",
+    "endpoint": "/openai/v1/completions",
+    "batch_size": "auto",
+    "cache_requests": "true",
+    "gen_kwargs": {
+        "temperature": 1.2, 
+        "top_p": 0.7, 
+        "frequency_penalty": 0.1,
+        "presence_penalty": 0.1, 
+        "do_sample": true
+    },
+    "trust_remote_code": true,
+    "model_args": {
+        "model": "zroleplay",
+        "tokenizer": "",
+        "num_concurrent": 80,
+        "max_retries": 1,
+        "tokenized_requests": "False",
+        "timeout": 86400,
+        "max_length": 4096
+    },
+    "save-result": true,
+    "result-dir": "/home/homework/result/evaluation"
+}

@@ -1,0 +1,150 @@
+:deep(.el-form) {
+    width: 100%;
+    min-width: 300px;
+    max-width: 1000px;
+    transition: all 0.3s;
+    gap: 12px;
+}
+
+/* 添加弹性布局防止换行 */
+:deep(.el-form-item) {
+    display: flex;
+    flex-wrap: wrap;
+    /* 允许换行 */
+    align-items: flex-start;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+:deep(.el-form-item__label) {
+    flex: 0 0 300px !important;
+    /* 根据截图中的长标签调整 */
+    min-width: 300px;
+    white-space: normal;
+    /* 允许换行 */
+    font-size: 14px !important;
+    /* 从默认14px加大到16px */
+    font-weight: 600;
+    /* 加粗保持可读性 */
+    line-height: 40px;
+    /* 与输入框高度对齐 */
+    text-overflow: clip;
+    margin-right: 32px !important;
+    font-weight: 400;
+    /* 加粗标签文字 */
+
+}
+
+/* 输入项容器自适应 */
+:deep(.el-form-item__content) {
+    flex: 1 1 150px;
+    /* 最小200px宽度 */
+    min-width: min(200px, 100%);
+    max-width: calc(100% - 100px);
+    margin-right: 80px !important;
+}
+
+:deep(.el-form-item.is-required:not(.is-no-asterisk) > .el-form-item__label::before) {
+    content: '*';
+    color: #F56C6C;
+    margin-right: 4px;
+}
+
+/* 数字输入框特殊处理 */
+:deep(.el-input-number) {
+    width: 100%;
+}
+
+.form-group {
+    margin: 16px 0;
+    padding-left: 20px;
+    border-left: 2px solid #eee;
+}
+
+.dialog-footer {
+    margin-top: 24px;
+    text-align: right;
+}
+
+
+.form-row {
+    display: flex;
+    gap: 24px;
+    /* 列间距 */
+    align-items: flex-start;
+    margin-bottom: 18px;
+
+    .row-item {
+        flex: 1;
+        min-width: 0;
+        /* 防止内容溢出 */
+        margin-bottom: 0 !important;
+
+        :deep(.el-form-item__content) {
+            min-width: auto;
+            /* 覆盖默认最小宽度 */
+        }
+    }
+
+    /* 响应式处理 */
+    @media (max-width: 768px) {
+        flex-wrap: wrap;
+
+        .row-item {
+            flex: 0 0 100%;
+        }
+    }
+}
+
+
+.delete-icon {
+    position: absolute;
+    right: -40px;
+    /* 根据截图调整到输入框右侧外部 */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999 !important;
+    /* 红色与截图中的错误提示一致 */
+    font-size: 18px;
+    /* 加大图标 */
+    font-weight: 900;
+    /* 加粗 */
+    cursor: pointer;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.delete-icon:hover {
+    color: #ff4444;
+}
+
+:deep(.el-form-item__content) {
+    position: relative;
+    /* 需要确保图标在内容区域可见 */
+}
+
+.item-leave-active {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+}
+
+/* 分组头部样式 */
+.group-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.group-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.add-env-btn {
+    height: 28px;
+    padding: 0 12px;
+}

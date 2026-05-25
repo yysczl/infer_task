@@ -1,0 +1,26 @@
+{
+    "task": {
+        "evaluation": {
+            "vllm": {
+                "base": 1
+             },
+             "api": {
+                "net-accessible": 1
+            }
+        },
+        "benchmark": {"net-accessible": 1},
+        "quantization": {
+            "fp8": {"quantization_llmcompressor": 1},
+            "nvfp4": {"quantization_llmcompressor": 1},
+            "full": {"quantization_autofp8": 1}
+        },
+        "push_model": {"base": 1},
+        "remote_fetch_model": {"base": 1},
+        "unittest": {"base": 1},
+        "ttswer": {"polyflow-evaluate": 1},
+        "sendtts": {"polyflow-evaluate": 1}
+    },
+    "service": {
+        "worker": {"base": 1}
+    }
+}

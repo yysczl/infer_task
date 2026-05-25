@@ -1,0 +1,289 @@
+version: '3'
+services:
+  serve-autofp8-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-autofp8
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    # ports:
+    #   - "8180:8080"
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-quant-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-llmc
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - /root/.cache/huggingface:/root/.cache/huggingface
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+    
+  serve-vllm-065-online: 
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-vllm-065
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-vllm-085-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-vllm-085
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-vllm-0100-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-vllm-0100
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-vllm-0110-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-vllm-0110
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-vllm-0141-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-vllm-0141
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-tts-evaluate-online:
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-ttswer
+      network: host
+    entrypoint: /bin/sh -c "while sleep infinity; do :; done"
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /nfs-speech-tx:/nfs-speech-tx
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb
+
+  serve-vllm-0141-llmc-online: # 非product版本，通过下面环境变量覆盖IS_PRODUCT
+    build:
+      context: .
+      dockerfile: ./dockerfile/Dockerfile-product-vllm-0141-llmc
+      network: host
+    command: /bin/sh -c "while sleep infinity; do :; done"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - /nfs-nlp-ali:/nfs-nlp-ali
+      - /mnt/nfs_share_nlp:/mnt/nfs_share_nlp
+      - /nfs-znzt-sfgc-alibj:/nfs-znzt-sfgc-alibj
+      - /data:/data
+      - /data1:/data1
+    shm_size: '1gb'
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+    environment:
+      DEV_MODE: 1
+      NVIDIA_VISIBLE_DEVICES: 'all'
+      NVIDIA_DRIVER_CAPABILITIES: 'compute,video,utility'
+      IS_PRODUCT: 0
+    ipc: 'host'
+    network_mode: 'host'
+    privileged: false
+    cap_add:
+      - NET_BIND_SERVICE # allow bind lower tcp port (like 80)
+      - SYS_PTRACE # allow gdb

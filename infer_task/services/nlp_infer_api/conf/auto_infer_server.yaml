@@ -1,0 +1,61 @@
+server:
+    openai:
+        controller_address: ""
+        worker_address: http://0.0.0.0:8588
+        # no group hit will use worker_address as default group
+        # worker_address_by_group:
+        #     "2": http://zrole-vllm-worker-5-4090-7b-proxy-svc.nlp:8080
+        #     "3": http://zrole-vllm-worker-2-4090-7b-proxy-svc.nlp:8080
+        #     "4": http://zrole-vllm-worker-3-4090-7b-proxy-svc.nlp:8080
+        #     "5": http://zrole-vllm-worker-4-4090-7b-proxy-svc.nlp:8080
+        # worker_address_by_group_pct:
+        #     "a":
+        #         - pct: 100
+        #           worker: http://zrole-vllm-worker-4-4090-7b-proxy-svc.nlp:8080
+        #     "b":
+        #         - pct: 100
+        #           worker: http://zrole-vllm-worker-2-4090-7b-proxy-svc.nlp:8080
+        #     "c":
+        #         - pct: 100
+        #           worker: http://zrole-vllm-worker-3-4090-7b-proxy-svc.nlp:8080
+        #     "d":
+        #         - pct: 100
+        #           worker: http://zrole-vllm-worker-5-4090-7b-proxy-svc.nlp:8080
+        #     "e":
+        #         - pct: 100
+        #           worker: http://zrole-vllm-worker-1-4090-7b-proxy-svc.nlp:8080
+        model_name: auto_infer_model
+        model_path: /home/homework/models_zrole_mistral_7b
+        # model_path_by_group:
+        #     "a": /home/homework/models_zrole_mistral_7b
+        #     "b": /home/homework/models_zrole_mistral_7b
+        #     "c": /home/homework/models_zrole_mistral_7b
+        #     "d": /home/homework/models_zrole_gemma_2b
+        #     "e": /home/homework/models_zrole_gemma_2b
+        prompt_version: spe_system-0327
+        # prompt_version_by_group:
+        #     "a": spe_system-0327
+        #     "b": spe_system-0327
+        #     "c": emo_system-0401
+        #     "d": spe_system-0327
+        #     "e": spe_system-0327
+        redis_key_prefix_ratelimit_worker_throughput: zrole_vllm_infer_ratelimit_worker_throughput
+        redis_key_ttl_ratelimit_worker_throughput: 5 # default 5 seconds
+        worker_completion_throughput_threshold: 20.0 # tokens/sec
+        calc_worker_completion_throughput_in_average: true # is calc completion throughput in avg or not
+        calc_worker_completion_throughput_max_items: 100 # max items used to calc completion throughput in avg
+host: 0.0.0.0
+port: 8890
+worker_num: 1
+allow_credentials: false
+allowed_origins:
+    - "*"
+allowed_methods:
+    - "*"
+allowed_headers:
+    - "*"
+
+redis_host: 0.0.0.0
+redis_port: 8379
+redis_db: 0
+# redis_pwd: "ChangeMe!20231211"

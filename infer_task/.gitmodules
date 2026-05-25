@@ -1,0 +1,12 @@
+[submodule "FastChat"]
+	path = services/common_lib/FastChat
+	url = ../../znzt_llm/FastChat
+	branch = dev
+[submodule "pylib"]
+	path = services/common_lib/pylib
+	url = ../../znzt_llm/pylib
+	branch = master
+[submodule "zroleplay_prompt_build"]
+	path = services/common_lib/zroleplay_prompt_build
+	url = ../../znzt/zroleplay_prompt_build
+	branch = master

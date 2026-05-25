@@ -1,0 +1,24 @@
+{
+    "filetype": "generate_random_conversations",
+    "description": "zrole模型生成多轮对话，生成对话轮次为120（assistant和user算两轮），用户输入平均15个token，输出为60个token，按线上截断配置实际输入轮次40-80轮，长度为1500——3000个token",
+    "num_conversations": 90,
+    "print_stats": true,
+    "prompt_input": {
+        "num_turns": {
+            "distribution": "constant",
+            "value":  120
+        },
+        "num_tokens": {
+            "distribution": "uniform",
+            "min": 10,
+            "max": 20
+        }
+    },
+    "prompt_output": {
+        "num_tokens": {
+            "distribution": "uniform",
+            "min": 40,
+            "max": 80
+        }
+    }
+}

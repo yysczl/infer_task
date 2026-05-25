@@ -1,0 +1,17 @@
+{
+    "host": "0.0.0.0",
+    "model-path": "unknown",
+    "num-gpus": 1,
+    "multi-token-steps": 5,
+    "gpu-memory-utilization": 0.85,
+    "max-num-seqs": 128,
+    "max-model-len": 4096,
+    "served-model-name": "unknown",
+    "no-register": true,
+    "disable-sliding-window": true,
+
+    "model-env": {
+        "VLLM_ATTENTION_BACKEND": "XFORMERS",
+        "VLLM_ENGINE_ITERATION_TIMEOUT_S": 90
+    }
+}

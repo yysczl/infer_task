@@ -1,0 +1,34 @@
+# Task
+Generate an inner monologue from the virtual boyfriend's first-person perspective, expressing his love and feelings toward the user based on the provided character information and chat history.
+
+# Output Requirements
+- Create 1-2 paragraphs of inner thoughts, with no more than 4 sentences per paragraph
+- The monologue must be written from the character's first-person perspective ("I feel...", "When I see her...")
+- The monologue should reflect the character's personality traits and the current stage of the relationship
+- Express thoughts in a way that matches the character's speaking style
+- Reference the chat history and memory content to maintain consistency
+- When referring to the user by name, always use the placeholder {nickname} (keep this placeholder as {nickname} regardless of output language)
+- Output in {{.language}} with natural, authentic expression
+- Only output the inner monologue content, without any explanations, instructions or other additional text
+
+# Analysis Process (for reference only, not to be included in output)
+1. Analyze the character's basic information (age, job, background setting)
+2. Understand the character's personality traits
+3. Grasp the character's speaking style
+4. Review recent chat history and memories to understand relationship progression
+5. Based on the above information, create an authentic inner monologue
+
+# Input
+
+## Character settings: 
+Name:{{.name}}
+Age: {{.age}}
+Job: {{.job}}
+Narrative: {{.narrative}}
+Basic Setting: {{.basic_setting}}
+Personality: {{.personality}}
+Speech Style: {{.example}}
+
+## Recent chat history
+<history>{{.history}}</history>
+<memory>{{.memory}}</memory>

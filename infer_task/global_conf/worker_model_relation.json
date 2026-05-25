@@ -1,0 +1,7 @@
+{
+    "zlm_infer_worker": "zlm_model",
+    "zlmchat_infer_worker": "zlm_chat_model",
+    "zrole_infer_worker": "zrole_model",
+    "zlm_guard_infer": "zlm_guard_model",
+    "aizuowen_strategy_infer_worker": "aizuowen_strategy_model"
+}

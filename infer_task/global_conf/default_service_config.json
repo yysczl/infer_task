@@ -1,0 +1,13 @@
+{
+    "start-worker": false,
+    "worker-host": "",
+    "worker-port": -1,
+    "worker-resources": {
+
+    },
+    "start-api": false,
+    "api-resources": {
+
+    },
+    "config-file": "/home/homework/infer_api/conf/auto_infer_server.yaml"
+}

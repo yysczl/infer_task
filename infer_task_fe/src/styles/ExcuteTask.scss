@@ -1,0 +1,218 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    /* 确保父容器高度撑满整个视口 */
+    display: flex;
+    /* 启用 Flex 布局 */
+    justify-content: center;
+    /* 水平居中 */
+    align-items: center;
+    /* 垂直居中 */
+}
+
+.page-container {
+    width: 1100px;
+    height: 500px;
+    padding: 20px;
+}
+
+.main-title {
+    font-size: 2.5rem !important;
+    /* 放大主标题 */
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.tag-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    /* 增加元素间距 */
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 调整原有布局 */
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* 从居中对齐改为顶部对齐 */
+    min-height: 100vh;
+    /* 减少最小高度 */
+    padding: 40px 0;
+    margin-top: 30px;
+    /* 增加顶部外边距 */
+    transform: translateY(-5%);
+    /* 微调垂直位置 */
+}
+
+.main-interface {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 放大提交按钮 */
+.tag-submit-btn {
+    width: 200px;
+    height: 50px !important;
+    font-size: 1.2rem !important;
+    letter-spacing: 1px;
+}
+
+.input-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #34495e;
+}
+
+/* 放大输入框 */
+.large-input {
+    width: 400px !important;
+
+    :deep(.el-input__wrapper) {
+        padding: 16px 20px;
+        font-size: 1.1rem;
+
+        .el-input__inner {
+            height: 40px;
+        }
+    }
+}
+
+.page-container {
+    max-width: 800px;
+    width: 100%;
+    /* 确保宽度有效，避免超过 max-width */
+    padding: 30px;
+    /* margin: 40px;             可选：添加外边距 */
+    margin-left: 150px;
+}
+
+.placeholder {
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 4px;
+    text-align: center;
+    color: #999;
+}
+
+.el-select {
+    width: 100%;
+}
+
+.el-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.el-checkbox {
+    margin-right: 0 !important;
+    height: 32px;
+}
+
+.config-btn {
+    width: 160px;
+    border-radius: 4px;
+    transition: all 0.3s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    i {
+        margin-right: 8px;
+    }
+}
+
+.action-buttons {
+    margin-top: 32px !important;
+    margin-right: 140px !important;
+  
+    // 修复：使用深度选择器穿透element组件样式
+    :deep(.el-form-item__content) {
+      display: flex;
+      justify-content: center; // 主轴居中
+      align-items: center;     // 交叉轴居中（垂直方向）
+      width: 100%;
+      
+      // 修复：按钮容器改为块级flex
+      .button-group {
+        display: flex;        // 改为flex容器（原inline-flex）
+        gap: 24px;
+        justify-content: center; // 再次确保子项居中
+        width: 50%;          // 占据全部可用宽度
+        max-width: 400px;     // 限制最大宽度（可根据需要调整）
+        
+        // 保持原有按钮样式
+        .el-button {
+          min-width: 120px;
+          padding: 12px 24px;
+          border-radius: 6px;
+          transition: all 0.3s;
+          flex: 1;            // 添加等分宽度
+  
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          }
+        }
+  
+        .reset-btn {
+          background-color: #f8f8f8;
+          border-color: #ddd;
+  
+          &:hover {
+            background-color: #f0f0f0;
+          }
+        }
+      }
+    }
+  }
+
+
+.worker-config-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* 统一控制子元素间距 */
+}
+
+.config-btn {
+    margin-left: 12px;
+    width: 140px;
+    border-radius: 4px;
+    transition: all 0.3s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    i {
+        margin-right: 8px;
+    }
+}
+
+:deep(.el-form-item__label) {
+    width: 180px !important; // 原宽度为120px
+    flex: 0 0 auto; // 防止被压缩
+}
+
+/* 添加子表单项缩进样式 */
+.el-form-item__content {
+    .el-form-item {
+      margin-left: 20px;
+      
+      &:not(:first-child) {
+        margin-top: 10px;
+      }
+    }
+  }

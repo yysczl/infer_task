@@ -1,0 +1,86 @@
+FROM image-docker.zuoyebang.cc/asr/llm-quant-llmcompressor:product-v.02cfb9ef9ba2d85543dbcbe9d2cb65dec2fbb32e 
+
+RUN echo 'PS1="auto_infer_task (\u@\h) [\A] [\w]# "' >> /root/.bashrc
+
+WORKDIR /home/homework
+ENV HF_ENDPOINT=https://hf-mirror.com
+
+COPY ./ /home/homework/
+
+RUN pip3 config set global.index-url https://mirrors.cloud.tencent.com/pypi/simple  && \
+    pip3 config set install.trusted-host mirrors.cloud.tencent.com && \
+    pip3 install --no-cache-dir --upgrade pip
+
+
+RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+RUN conda install -y python=3.12.9
+
+RUN cd ${WORKDIR}/services/common_lib/FastChat && \
+    # enable PEP 660 support
+    pip3 install --no-cache-dir --upgrade pip   && \
+    pip3 install --no-cache-dir -e .[model_worker]
+
+ENV PYTHONPATH=${WORKDIR}:${WORKDIR}/services/common_lib/:${WORKDIR}/services/common_lib/FastChat/
+
+COPY services/nlp_infer_api/requirements.txt api_requirements.txt
+RUN pip install -r api_requirements.txt
+
+COPY requirements.txt requirements.txt
+RUN pip install -r requirements.txt
+COPY requirements-force.txt requirements-force.txt
+RUN pip install --force-reinstall --no-deps -r requirements-force.txt
+
+RUN pip install httpx==0.27.0
+
+ENV MODEL_ID=auto_infer_model
+ENV MODEL_MAX_LEN=4096
+ENV PROMPT_VERSION=div_system-250325-style
+ENV LINE_BREAK_MODE=keep
+ENV PROMPT_STOP_STR=</s>
+ENV FREQUENCY_PENALTY=0.1
+ENV PRESENCE_PENALTY=0.1
+ENV PROMPT_FORMAT_VERSION=default
+# auto infer worker env
+ENV RAY_WORKER_NODE_RESOURCE_TYPE=base@quantization_llmcompressor
+ENV IS_PRODUCT=1
+ENV CUDA_NUM_DEVICES=0,1
+ENV RAY_WORKER_LLM_VERSION=vllm-0100
+
+RUN pip install -r ./services/common_lib/zroleplay_prompt_build/requirements.txt
+RUN pip install ray[default]==2.44.0 pytest nvidia-ml-py dockerfile_parse
+
+# git 配置
+RUN apt-get update && apt-get install -y openssh-client
+RUN apt update && apt install -y git unzip
+RUN apt install git-lfs && git lfs install
+
+RUN mkdir -p /root && \
+    cat > /root/.gitconfig <<EOF
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[core]
+	fileMode = false
+[user]
+	name = auto_infer_task
+	email = auto_infer_task@zuoyebang.com
+EOF
+
+# 创建本地仓库，暂时只有zrole，后面加入zlm的
+RUN mkdir -p /root/zrole_model
+RUN cd /root/zrole_model && git init && git remote add origin git@git.zuoyebang.cc:znzt_llm/zrole_model.git
+ENV ZROLE_MODEL_LOCAL_PATH=/root/zrole_model
+RUN cat > /root/.gitattributes <<EOF
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+EOF
+
+# ossutil安装
+RUN curl https://gosspublic.alicdn.com/ossutil/install.sh | sudo bash
+COPY .ossutilconfig /root/.ossutilconfig
+
+COPY run.sh /run.sh
+ENTRYPOINT [ "bash", "/run.sh" ]

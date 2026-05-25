@@ -1,0 +1,115 @@
+{
+    "online": {
+        "model": {
+            "ali": {
+                "zrole_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zrole_infer_worker1/zrole_model", 
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zrole_infer_worker2/zrole_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zrole_infer_worker3/zrole_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zrole_infer_worker4/zrole_model"
+                ],
+                "zlm_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlm_infer_worker1/zlm_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlm_infer_worker2/zlm_model"
+                ],
+                "zlm_chat_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlmchat_infer_worker1/zlm_chat_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlmchat_infer_worker2/zlm_chat_model"
+                ],
+                "zlm_guard_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlm_guard_infer1/zlm_guard_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/zlm_guard_infer2/zlm_guard_model"
+                ],
+                "aizuowen_strategy_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/aizuowen_strategy_infer_worker1/aizuowen_strategy_model",
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/aizuowen_strategy_infer_worker2/aizuowen_strategy_model"
+                ]
+            },
+            "ks": {
+                "zrole_model": [
+                    "/data1/auto_infer_task_repo/zrole_infer_worker1/zrole_model",
+                    "/data1/auto_infer_task_repo/zrole_infer_worker2/zrole_model",
+                    "/data1/auto_infer_task_repo/zrole_infer_worker3/zrole_model",
+                    "/data1/auto_infer_task_repo/zrole_infer_worker4/zrole_model"
+                ],
+                "zlm_model": [
+                    "/data1/auto_infer_task_repo/zlm_infer_worker1/zlm_model"
+                ],
+                "zlm_chat_model": [
+                    "/data1/auto_infer_task_repo/zlmchat_infer_worker1/zlm_chat_model"
+                ],
+                "zlm_guard_model": [
+                    "/data1/auto_infer_task_repo/zlm_guard_infer1/zlm_guard_model"
+                ],
+                "aizuowen_strategy_model": [
+                    "/data1/auto_infer_task_repo/aizuowen_strategy_infer_worker1/aizuowen_strategy_model"
+                ]
+            },
+            "bd": {
+                "zrole_model": [
+                    "/data/auto_infer_repo/zrole_model1",
+                    "/data/auto_infer_repo/zrole_model2"
+                ]
+            },
+            "online": {
+                "zrole_model":{
+                    "bd": ["/root/zrole_model"],
+                    "ali": ["/root/zrole_model"],
+                    "tx": ["/root/zrole_model"]
+                }
+            }
+        }
+    },
+    "alpha": {
+        "model": {
+            "ali": {
+                "zrole_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/zrole_infer_worker1/zrole_model", 
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/zrole_infer_worker2/zrole_model"
+                ],
+                "zlm_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/zlm_infer_worker1/zlm_model"
+                ],
+                "zlm_chat_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/zlmchat_infer_worker1/zlm_chat_model"
+                ],
+                "zlm_guard_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/zlm_guard_infer1/zlm_guard_model"                
+                ],
+                "aizuowen_strategy_model": [
+                    "/nfs-znzt-sfgc-alibj/auto_infer_task_repo/test/aizuowen_strategy_infer_worker1/aizuowen_strategy_model"                
+                ]
+            },
+            "ks": {
+                "zrole_model": [
+                    "/data1/auto_infer_task_repo/test/zrole_infer_worker1/zrole_model",
+                    "/data1/auto_infer_task_repo/test/zrole_infer_worker2/zrole_model"
+                ],
+                "zlm_model": [
+                    "/data1/auto_infer_task_repo/test/zlm_infer_worker1/zlm_model"
+                ],
+                "zlm_chat_model": [
+                    "/data1/auto_infer_task_repo/test/zlmchat_infer_worker1/zlm_chat_model"
+                ],
+                "zlm_guard_model": [
+                    "/data1/auto_infer_task_repo/test/zlm_guard_infer1/zlm_guard_model"
+                ],
+                "aizuowen_strategy_model": [
+                    "/data1/auto_infer_task_repo/test/aizuowen_strategy_infer_worker1/aizuowen_strategy_model"
+                ]
+            },
+            "bd": {
+                "zrole_model": [
+                    "/data/auto_infer_repo/test/zrole_model1"
+                ]
+            },
+            "online": {
+                "zrole_model":{
+                    "bd": ["/root/zrole_model"],
+                    "ali": ["/root/zrole_model"],
+                    "tx": ["/root/zrole_model"]
+                }
+            }
+        }
+    }
+}
