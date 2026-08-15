@@ -1,15 +1,25 @@
 import axios from 'axios'
 import { ElMessage as Message } from 'element-plus' // 按需引入UI框架提示组件
+import { apiBaseUrl, isDemoMode } from '@/config/runtime'
+import { mockAdapter } from '@/mocks/adapter'
 
 // 创建axios实例
-const service = axios.create({
-  baseURL: '', // 读取环境变量
+const serviceConfig = {
+  baseURL: apiBaseUrl,
   timeout: 3600 * 60 * 1000
-})
+}
+
+if (isDemoMode) serviceConfig.adapter = mockAdapter
+
+const service = axios.create(serviceConfig)
 
 // 请求拦截器
 service.interceptors.request.use(
   config => {
+    // 本地开发由 Vite proxy 剥离 /api；配置远程后端时在浏览器端做同样处理。
+    if (!isDemoMode && apiBaseUrl && config.url?.startsWith('/api/')) {
+      config.url = config.url.slice(4)
+    }
     // 可在此统一添加token等操作
     // config.headers['Authorization'] = getToken()
     return config

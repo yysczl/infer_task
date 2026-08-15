@@ -6,6 +6,7 @@
     "scripts": {
       "start:docker": "serve -s dist -l 85",
       "dev": "vite",                         
+      "build": "vite build",
       "build:prod": "vite build",                 
       "preview": "vite preview"     
     },

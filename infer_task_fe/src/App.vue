@@ -5,14 +5,15 @@
       <!-- <TopBar /> -->
       <router-view />
     </el-container>
+    <DemoModeBanner />
     <GlobalSubmitLoader />
   </el-container>
 </template>
 
 <script setup>
 import Sidebar from '@/components/Sidebar.vue'
-import TopBar from '@/components/TopBar.vue'
 import GlobalSubmitLoader from '@/components/GlobalSubmitLoader.vue'
+import DemoModeBanner from '@/components/DemoModeBanner.vue'
 </script>
 
 <style scoped>

@@ -3,7 +3,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { useSubmitStore } from '@/stores/submitStore'
 import { workerSchemaDefaults, customWorkerSchemaDefaults, apiSchemaDefaults, workerExtraSchemaDefaults, apiExtraSchemaDefaults } from '@/utils/workerConfig.js'
 import { service } from '@/utils/service.js'
-import { get_user_services, stop_service, get_actor_log, get_api_busi_list, add_api_busi, update_api_busi, delete_api_busi } from '@/api/task'
+import { get_user_services, stop_service, get_actor_log, get_api_busi_list, add_api_busi, update_api_busi, delete_api_busi, proxy_request } from '@/api/task'
 import { submitted, userTag } from '@/utils/service.js'
 
 // 服务列表相关
@@ -396,9 +396,6 @@ export const handleApiRequest = async (row) => {
             return
         }
         
-        // 通过后端API代理发送请求
-        const url = `/api/proxy_request`
-        
         // 构建请求体
         const requestBody = {
             target_host: row.api_ip,
@@ -450,17 +447,9 @@ export const handleApiRequest = async (row) => {
             }
         }
         
-        // 发送请求到后端代理
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(requestBody)
-        })
-        
-        // 处理响应
-        const result = await response.json()
+        // 统一通过请求层发送，演示模式下会自动使用 Mock 响应
+        const response = await proxy_request(requestBody)
+        const result = response.data
         
         if (result.status === "success") {
             // 格式化请求信息
@@ -700,7 +689,6 @@ export const sendApiRequestWithBusi = async () => {
         }
         
         // 构建请求
-        const url = `/api/proxy_request`
         const requestBody = {
             target_host: row.api_ip,
             target_port: row.api_port,
@@ -710,16 +698,9 @@ export const sendApiRequestWithBusi = async () => {
             body: body
         }
         
-        // 发送请求
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(requestBody)
-        })
-        
-        const result = await response.json()
+        // 统一通过请求层发送，演示模式下会自动使用 Mock 响应
+        const response = await proxy_request(requestBody)
+        const result = response.data
         
         if (result.status === "success") {
             let requestDetails = `请求方法: ${result.request.method}\n`

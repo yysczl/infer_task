@@ -1,10 +1,12 @@
 // stores/comparison.js
 import { defineStore } from 'pinia'
+import { isDemoMode } from '@/config/runtime'
+import { createDemoComparisonResult } from '@/mocks/data'
 
 // stores/comparison.js
 export const useComparisonStore = defineStore('comparison', {
   state: () => ({
-    jobResult: null,
+    jobResult: isDemoMode ? createDemoComparisonResult() : null,
     shouldConfirm: false
   }),
   actions: {

@@ -200,3 +200,12 @@ export function trigger_daily_stats(data) {
     data
   })
 }
+
+export function proxy_request(data) {
+  return request({
+    url: '/api/proxy_request',
+    method: 'post',
+    data,
+    timeout: 10000
+  })
+}

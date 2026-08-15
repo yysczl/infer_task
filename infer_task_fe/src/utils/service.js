@@ -1,8 +1,18 @@
 import { ref, reactive } from 'vue'
+import { demoUserTag, isDemoMode } from '@/config/runtime'
 
 // 用户tag相关
-export const userTag = ref('')
-export const submitted = ref(false)
+const savedUserTag = typeof window !== 'undefined'
+    ? window.sessionStorage.getItem('serviceUserTag')
+    : ''
+const initialUserTag = savedUserTag || (isDemoMode ? demoUserTag : '')
+
+if (typeof window !== 'undefined' && isDemoMode && !savedUserTag) {
+    window.sessionStorage.setItem('serviceUserTag', initialUserTag)
+}
+
+export const userTag = ref(initialUserTag)
+export const submitted = ref(Boolean(initialUserTag))
 
 export const service = reactive({
     use_custom_worker: ref(false), // 是否使用自定义worker
